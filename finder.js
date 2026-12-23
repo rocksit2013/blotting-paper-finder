@@ -154,16 +154,38 @@
       why: 'Six 100-sheet pop-up wallets across all three varieties (2 Charcoal, 2 Green Tea, 2 Rose; 600 oversized 125 × 75 mm sheets) at $5.49/100 with $0.00 Free US Shipping.',
       url: 'https://pleasingcare.com/product/variety-blotting-paper-packs/?attribute_variety-pack=3-Scent%20Family%206-Pack%20%28600%20Sheets%29'
     },
-    compactSingle: {
+    compactBc: {
       sku: 'PC-KIT-BC-100',
-      name: 'Touchless Mirror & Puff Blotting Compact (100 Square Sheets + Puff)',
-      shortName: 'Single Mirror & Puff Compact (100ct)',
+      name: 'Touchless Mirror & Puff Blotting Compact — Bamboo Charcoal (100 Square Sheets + Puff)',
+      shortName: 'Charcoal Mirror & Puff Compact (100ct)',
       format: '1 Refillable Brushed-Silver Vanity Mirror Compact + 5-Layer Peel-Away Puff (Zero Wallets)',
-      scent: 'Select Unscented Charcoal, Green Tea, or Rose on Product Page',
+      scent: '100% Unscented (Bamboo Charcoal)',
       sheets: 100,
       price: 9.99,
-      why: 'Single refillable travel vanity mirror compact with 100 dedicated custom-fit square sheets and 1 five-layer peel-away puff ($9.99 + $6.99 flat US shipping = $16.98 landed).',
-      url: 'https://pleasingcare.com/product/compact/'
+      why: 'Single refillable travel vanity mirror compact pre-loaded with 100 unscented Bamboo Charcoal custom-fit square sheets and 1 five-layer peel-away puff ($9.99 + $6.99 flat US shipping = $16.98 landed).',
+      url: 'https://pleasingcare.com/product/compact/?attribute_paper-type=Bamboo%20Charcoal'
+    },
+    compactGt: {
+      sku: 'PC-KIT-GT-100',
+      name: 'Touchless Mirror & Puff Blotting Compact — Green Tea (100 Square Sheets + Puff)',
+      shortName: 'Green Tea Mirror & Puff Compact (100ct)',
+      format: '1 Refillable Brushed-Silver Vanity Mirror Compact + 5-Layer Peel-Away Puff (Zero Wallets)',
+      scent: 'Light Botanical Green Tea',
+      sheets: 100,
+      price: 9.99,
+      why: 'Single refillable travel vanity mirror compact pre-loaded with 100 pale yellow-sage Green Tea custom-fit square sheets and 1 five-layer peel-away puff ($9.99 + $6.99 flat US shipping = $16.98 landed).',
+      url: 'https://pleasingcare.com/product/compact/?attribute_paper-type=Green%20Tea'
+    },
+    compactRs: {
+      sku: 'PC-KIT-RS-100',
+      name: 'Touchless Mirror & Puff Blotting Compact — Rose (100 Square Sheets + Puff)',
+      shortName: 'Rose Mirror & Puff Compact (100ct)',
+      format: '1 Refillable Brushed-Silver Vanity Mirror Compact + 5-Layer Peel-Away Puff (Zero Wallets)',
+      scent: 'Soft Floral Rose',
+      sheets: 100,
+      price: 9.99,
+      why: 'Single refillable travel vanity mirror compact pre-loaded with 100 dusty-blush Rose custom-fit square sheets and 1 five-layer peel-away puff ($9.99 + $6.99 flat US shipping = $16.98 landed).',
+      url: 'https://pleasingcare.com/product/compact/?attribute_paper-type=Rose'
     },
     compactStarter300: {
       sku: 'PC-BUNDLE-TRIO-300',
@@ -245,10 +267,10 @@
     var sheetsPerDay = usage === 'light' ? 2 : (usage === 'heavy' ? 5 : 3);
     var primaryKey = 'sys300';
     var runnerUpKey = 'bc600';
-    var singleTrialKey = 'bc200';
+    var singleTrialKey = 'bc100';
 
     if (scenario === 'mirror') {
-      singleTrialKey = 'compactSingle';
+      singleTrialKey = scent === 'greentea' ? 'compactGt' : (scent === 'rose' ? 'compactRs' : 'compactBc');
       if (scent === 'unscented') {
         primaryKey = usage === 'heavy' ? 'sys700' : 'sys300';
         runnerUpKey = 'compactStarter300';
@@ -256,58 +278,52 @@
         primaryKey = usage === 'heavy' ? 'compactCollector3' : 'compactStarter300';
         runnerUpKey = 'sys300';
       }
-    } else if (scenario === 'event') {
-      singleTrialKey = scent === 'rose' ? 'rs200' : (scent === 'greentea' ? 'gt200' : 'bc200');
-      if (scent === 'mix') {
-        primaryKey = 'trio600';
-        runnerUpKey = 'trio300';
-      } else if (scent === 'rose') {
-        primaryKey = 'rs600';
-        runnerUpKey = 'duoBcRs400';
-      } else if (scent === 'greentea') {
-        primaryKey = 'gt600';
-        runnerUpKey = 'duoBcGt400';
-      } else {
-        primaryKey = 'bc600';
-        runnerUpKey = 'sys700';
-      }
-    } else if (scenario === 'makeup') {
-      // Pure flat 125x75 mm press-and-lift over set SPF/foundation (distinct from 'everyday' purse+desk mixes)
-      if (scent === 'mix') {
-        singleTrialKey = 'bc200';
-        primaryKey = 'trio600';
-        runnerUpKey = 'trio300';
-      } else if (scent === 'greentea') {
-        singleTrialKey = usage === 'light' ? 'gt100' : 'gt200';
-        primaryKey = 'gt600';
-        runnerUpKey = 'duoBcGt400';
-      } else if (scent === 'rose') {
-        singleTrialKey = usage === 'light' ? 'rs100' : 'rs200';
-        primaryKey = 'rs600';
-        runnerUpKey = 'duoBcRs400';
-      } else {
-        singleTrialKey = usage === 'light' ? 'bc100' : 'bc200';
-        primaryKey = 'bc600';
-        runnerUpKey = 'sys300';
-      }
     } else {
-      // everyday commute, bag & office desk
-      if (scent === 'mix') {
-        singleTrialKey = 'bc200';
-        primaryKey = usage === 'heavy' ? 'trio600' : 'trio300';
-        runnerUpKey = usage === 'heavy' ? 'trio300' : 'trio600';
-      } else if (scent === 'greentea') {
-        singleTrialKey = usage === 'light' ? 'gt100' : 'gt200';
-        primaryKey = usage === 'heavy' ? 'gt600' : 'duoBcGt400';
-        runnerUpKey = usage === 'heavy' ? 'duoBcGt400' : 'gt600';
-      } else if (scent === 'rose') {
-        singleTrialKey = usage === 'light' ? 'rs100' : 'rs200';
-        primaryKey = usage === 'heavy' ? 'rs600' : 'duoBcRs400';
-        runnerUpKey = usage === 'heavy' ? 'duoBcRs400' : 'rs600';
+      // Single 100ct trial pack is ALWAYS a true 1-pack (100 sheets), matched by scent
+      singleTrialKey = scent === 'greentea' ? 'gt100' : (scent === 'rose' ? 'rs100' : 'bc100');
+      if (scenario === 'event') {
+        if (scent === 'mix') {
+          primaryKey = 'trio600';
+          runnerUpKey = 'trio300';
+        } else if (scent === 'rose') {
+          primaryKey = 'rs600';
+          runnerUpKey = 'duoBcRs400';
+        } else if (scent === 'greentea') {
+          primaryKey = 'gt600';
+          runnerUpKey = 'duoBcGt400';
+        } else {
+          primaryKey = 'bc600';
+          runnerUpKey = 'sys700';
+        }
+      } else if (scenario === 'makeup') {
+        if (scent === 'mix') {
+          primaryKey = 'trio600';
+          runnerUpKey = 'trio300';
+        } else if (scent === 'greentea') {
+          primaryKey = 'gt600';
+          runnerUpKey = 'duoBcGt400';
+        } else if (scent === 'rose') {
+          primaryKey = 'rs600';
+          runnerUpKey = 'duoBcRs400';
+        } else {
+          primaryKey = 'bc600';
+          runnerUpKey = 'sys300';
+        }
       } else {
-        singleTrialKey = usage === 'light' ? 'bc100' : 'bc200';
-        primaryKey = usage === 'heavy' ? 'sys700' : 'sys300';
-        runnerUpKey = 'bc600';
+        // everyday commute, bag & office desk
+        if (scent === 'mix') {
+          primaryKey = usage === 'heavy' ? 'trio600' : 'trio300';
+          runnerUpKey = usage === 'heavy' ? 'trio300' : 'trio600';
+        } else if (scent === 'greentea') {
+          primaryKey = usage === 'heavy' ? 'gt600' : 'duoBcGt400';
+          runnerUpKey = usage === 'heavy' ? 'duoBcGt400' : 'gt600';
+        } else if (scent === 'rose') {
+          primaryKey = usage === 'heavy' ? 'rs600' : 'duoBcRs400';
+          runnerUpKey = usage === 'heavy' ? 'duoBcRs400' : 'rs600';
+        } else {
+          primaryKey = usage === 'heavy' ? 'sys700' : 'sys300';
+          runnerUpKey = 'bc600';
+        }
       }
     }
 
@@ -320,6 +336,10 @@
 
     var selectedPrimary = goal === 'trial' ? singlePick : freeShipPick;
     var comparisonPick = goal === 'trial' ? freeShipPick : singlePick;
+    var whyText = selectedPrimary.why;
+    if (goal === 'trial' && scent === 'mix') {
+      whyText += ' (Single 100-sheet trial packs contain one variety, so flagship Unscented Bamboo Charcoal is shown; switch to $24.95+ Free US Ship mode to mix multiple scents.)';
+    }
 
     return {
       inputs: { scenario: scenario, scent: scent, usage: usage, goal: goal, sheetsPerDay: sheetsPerDay },
@@ -330,7 +350,7 @@
       trialOption: singlePick,
       deltaLandedUsd: extraDelta,
       extraSheetsUnlocked: extraSheets,
-      whyLine: selectedPrimary.why,
+      whyLine: whyText,
       formatReminder: 'Format note: 125 × 75 mm wallet sheets and Touchless Mirror & Puff Compact square refills are separate physical formats and are not interchangeable.'
     };
   }

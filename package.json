@@ -1,23 +1,11 @@
 {
   "name": "blotting-paper-finder",
-  "version": "1.0.1",
-  "description": "Zero-dependency 10-second cosmetic oil blotting paper format matcher and US $24.95+ free-shipping landed-cost calculator (125x75 mm pop-up wallets vs touchless mirror & puff compacts).",
+  "version": "1.0.2",
+  "description": "MIT open-source 10-second cosmetic oil blotting paper format matcher and US $24.95+ free-shipping landed-cost calculator.",
   "main": "finder.js",
-  "homepage": "https://pleasingcare.com/blotting-paper-finder/",
+  "license": "MIT",
   "repository": {
     "type": "git",
     "url": "https://github.com/rocksit2013/blotting-paper-finder.git"
-  },
-  "keywords": [
-    "blotting-paper",
-    "bundle-calculator",
-    "cosmetics",
-    "ecommerce-calculator",
-    "free-shipping-calculator",
-    "pleasingcare",
-    "skincare-routine",
-    "vanilla-js"
-  ],
-  "author": "PleasingCare (https://pleasingcare.com)",
-  "license": "MIT"
+  }
 }
